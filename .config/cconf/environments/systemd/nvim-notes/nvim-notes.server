@@ -1,0 +1,8 @@
+[Service]
+ExecStart=/usr/local/bin/nvim --headless --listen %h/.cache/nvim/notes.sock
+WorkingDirectory=%h/Me/Notes
+Restart=always
+
+[Install]
+WantedBy=default.target
+

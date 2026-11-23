@@ -17,7 +17,7 @@ tmux-attach-or-create() {
 alias t=task
 
 alias dev="tmux-attach-or-create tmux-devel"
-alias notes="tmux-attach-or-create tmux-note"
+alias notes="tmux-attach-or-create tmux-note notes"
 
 alias tas="tmux attach-session -t"
 alias tks="tmux kill-session -t"

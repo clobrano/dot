@@ -21,7 +21,7 @@ Description=Jellyfin media server
 [Container]
 Image=$(IMAGE)
 ContainerName=$(NAME)
-PublishPort=$(PORT):8096
+PublishPort=127.0.0.1:$(PORT):8096
 Volume=$(CONFIG_DIR):/config:Z
 Volume=$(CACHE_DIR):/cache:Z
 Volume=$(MEDIA_DIR):/media:z

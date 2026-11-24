@@ -61,7 +61,7 @@ stop:
 status:
 	systemctl --user status $(NAME)
 	@echo "Jellyfin local port: $(PORT)"
-	@test -n "$(TAILSCALE_DOMAIN)" && echo "Jellyfin HTTPS: https://$(TAILSCALE_DOMAIN)" || true
+	@test -n "$(TAILSCALE_DOMAIN)" && echo "Jellyfin HTTPS: https://$(TAILSCALE_DOMAIN):$(PORT)" || true
 
 logs:
 	journalctl --user -u $(NAME) -f
@@ -90,12 +90,12 @@ firewall-close:
 
 tailscale-serve:
 	@test -n "$(TAILSCALE_DOMAIN)" || { echo "Could not detect Tailscale domain (is tailscaled running?)"; exit 1; }
-	tailscale serve --bg $(PORT)
-	@echo "Jellyfin HTTPS URL: https://$(TAILSCALE_DOMAIN)"
+	tailscale serve --bg --https=$(PORT) http://127.0.0.1:$(PORT)
+	@echo "Jellyfin HTTPS URL: https://$(TAILSCALE_DOMAIN):$(PORT)"
 	@echo "Set this in Jellyfin → Dashboard → Networking → Published server URL"
 
 tailscale-unserve:
-	tailscale serve off
+	tailscale serve --https=$(PORT) off
 
 cleanup: firewall-close
 	-systemctl --user stop $(NAME)

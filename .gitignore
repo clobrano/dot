@@ -1,2 +1,3 @@
 .config/nvim/lazy-lock.json
 .config/cconf/environments/tailscale/services.md
+.claude
